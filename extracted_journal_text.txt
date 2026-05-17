@@ -1,0 +1,588 @@
+
+
+===== PAGE 1 =====
+ 
+Cost-Effective Job Sequence Optimization for 
+Minimizing Downtime in Flexographic Printing 
+With Puma Optimizer Algorithm
+Haidar Hanif 
+Department of Informatics 
+Engineering 
+Brawijaya University 
+Malang, Indonesia 
+haidarhanif18@student.ub.ac.id 
+ 
+Nathan Daud 
+Department of Informatics 
+Engineering 
+Brawijaya University 
+Malang, Indonesia 
+nathandaud@student.ub.ac.id 
+ 
+Diva Kurnianingtyas*. 
+Department of Informatics 
+Engineering 
+Brawijaya University 
+Malang, Indonesia 
+divaku@ub.ac.id 
+*Corresponding author 
+Ivan Keane Hutomo 
+Department of Industrial Engineering 
+Katolik Widya Mandala Surabaya 
+University 
+Surabaya, Indonesia 
+ivankeanehutomo@gmail.com 
+Ivan Gunawan 
+Department of Industrial Engineering 
+Katolik Widya Mandala Surabaya University 
+Surabaya, Indonesia 
+ivangunawan@ukwms.ac.id 
+Abstract—This paper presents the Puma Optimizer (PO), a 
+recent novel metaheuristic algorithm inspired by the hunting 
+behaviors of pumas. The sequence of the color printing jobs in 
+flexography industry play a significant role since downtime 
+occurs every color changes. Therefore, this study focuses on 
+optimizing printing job sequences to minimize cost, downtime, 
+and maximize revenue. Three experiments of PO algorithm were 
+conducted with varying population sizes and iteration sizes, all 
+resulting in a total revenue of IDR265,434,000 (approximately 
+$17,426). Demonstrating the algorithm's consistency despite 
+different iteration paths. The exploration phase of the PO 
+facilitates diverse solution generation through random searches, 
+while the exploitation phase refines solutions by simulating puma 
+hunting strategies, including ambush and sprinting.  
+Keywords—flexographic printing, job sequencing, 
+metaheuristic algorithm, optimization, puma optimizer  
+I. INTRODUCTION 
+In recent years, market demand has shifted significantly 
+in both the printing and the food packaging industries [1]. The 
+evolution of digital printing technologies is forcing 
+traditional printing methods such as offset and rotogravure to 
+reassess their production processes, labor usage, and print 
+design in order to remain competitive in the market [2]. As 
+consumer expectations for product packaging and labels 
+continue to rise in terms of aesthetics and functionality, the 
+label printing industry is experiencing rapid diversification 
+and personalization. In this context, flexographic, with its 
+unique advantages and capabilities, has emerged as a leading 
+technology, playing an increasingly crucial and irreplacable 
+role in label printing [3]. The flexographic printing market is 
+expected to grow at a compound annual growth rate (CAGR) 
+of 2.44% from 2021 to 2026, increasing from USD107.42 
+billion to USD124.61 billion. A significant portion of this 
+market demand comes from the personal products industry, 
+such as baby diapers. In India the baby diaper market has seen 
+22.23% CAGR over the past five years. These diapers ara 
+packaged in pouches printed on Cast Polypropylene (CPP) 
+and Polyethylene (PE) films using NC-based inks through the 
+flexo printing process [4]. Another growing segment of the 
+flexographic printing market is the toilet tissue industry in 
+Pakistan, driven by population growth, rising disposable 
+incomes, and improved hygiene standards. The toilet tissue 
+market was valued at USD106.9 million in 2018 and is 
+projected to reach USD 157.2 million by 2025, with a CAGR 
+of 5.3% over the forecast period from 2019 to 2025. These 
+toilet tissues are packaged in wrappers printed on extruded 
+popypropylene films (MOPP) using solvent-based inks 
+through the flexographic printing process [5]. All of this 
+informations show that the printing industry has grown 
+significantly.  
+Flexographic printing has become a preferred method in 
+packaging and labeling due to its adaptability, cost-
+efficiency, and rapid production capabilities. It supports 
+printing on various materials such as plastics, paper, and 
+metallic films by utilizing flexible relief plates and low-
+viscosity inks [5] as the part can be seen at Fig. 1. The process 
+can be divided into two key stages: the machine setup and the 
+actual printing. During the setup stage, the machine is 
+prepared for a new job, which involves removing previous 
+materials, mounting necessary components, and cleaning or 
+refilling the color groups. However, significant delays can 
+arise when switching between different color overlays, as the 
+cleaning and refilling processes can be time-intensive and 
+depend on the specific colors used. This stage is influenced 
+by factors such as job requirements, machine features, and the 
+order in which jobs are processed. In contrast, the printing 
+phase is focused on executing the job based on factors like 
+print volume, material, and machine speed, depending solely 
+on the complexity of the task and the machine's performance. 
+Effective management of these phases is essential to reduce 
+production costs and minimize downtime [6]  
+ 
+Fig. 1. Flexography machine parts 
+979-8-3503-6808-6/24/$31.00 ©2024 IEEE
+2024 IEEE International Conference on Communication, Networks and Satellite (COMNETSAT)
+15
+2024 IEEE International Conference on Communication, Networks and Satellite (COMNETSAT) | 979-8-3503-6808-6/24/$31.00 ©2024 IEEE | DOI: 10.1109/COMNETSAT63286.2024.10862954
+Authorized licensed use limited to: Universitas Brawijaya. Downloaded on March 17,2026 at 05:08:05 UTC from IEEE Xplore.  Restrictions apply. 
+
+===== PAGE 2 =====
+In industry, scheduling a limited number of resources is 
+present in most of its activities. Parallel machine scheduling 
+problem (PMSP) is a problem where a set of jobs have to be 
+processed on a set of machines in parallel [7]. PMSP has 
+different varieties, which one of them is called uniform 
+parellel machine scheduling problem (UPMSP). There is a lot 
+of research done in scheduling jobs on parallel machine under 
+the availability constraints, but most of them focused on 
+identical parallel machines. Research on scheduling on 
+uniform parallel machines, where machines are subject to 
+unavailable periods, is limited [8]. Most of the time, meta-
+heuristic algorithms proved to be statistically better than the 
+existing methodologies to solve unrelated parallel machine 
+scheduling problem. This is because meta-heuristic algorithm 
+have served as methods to derive the approximation solutions 
+for many complex problems, including scheduling and 
+sequencing [9]. 
+The parallel machine scheduling has been given 
+considerable attention in the past decades. The focus on this 
+study is implementing meta-heuristic algorithm to determine 
+the most efficient printing job order to streamlining 
+operations and minimizing downtime. This leads to more 
+efficient use of resources and a reduction in overall 
+production delays, making the printing process more cost-
+effective and productive. 
+Optimization is the process of selecting the most suitable 
+parameters for a system to achieve design objectives while 
+minimizing costs, a challenge that spans across all scientific 
+fields. As problems grow increasingly complex, traditional 
+optimization algorithms face limitations such as single-based 
+solutions, a tendency to converge to local optima, and 
+difficulties navigating unknown search spaces. In real-world 
+optimization scenarios, stochastic behaviors and uncertain 
+search spaces are common, prompting the development of 
+metaheuristic algorithms that do not rely on derivatives or 
+restrictive assumptions. These algorithms are highly flexible, 
+making them well-suited for addressing diverse and complex 
+optimization challenges in dynamic environments. Among 
+these, the Puma Optimizer (PO) stands out as a novel 
+algorithm inspired by the natural hunting behaviors of pumas. 
+It introduces an innovative mechanism for switching between 
+exploration and exploitation phases. In PO, the best solution 
+is metaphorically represented as the "male puma," with the 
+entire optimization space likened to its territory. The 
+algorithm operates through two distinct phases: the 
+inexperienced phase and the experienced phase, allowing for 
+more purposeful and effective optimization. This innovative 
+approach enhances the algorithm’s ability to solve complex 
+problems with efficiency [10]. 
+This study focuses on optimizing the order of printing 
+jobs products to be printed in order to minimize the costs and 
+downtime that associated with color changes. The Puma 
+Optimizer (PO) offers several advantages and proves 
+applicable in this context. This paper contributes to the 
+research community by demonstrating the application of the 
+Puma Optimizer, providing a valuable reference for 
+industries that utilize flexography printing machines. By 
+implementing a meta-heuristic algorithm, the goal is to 
+determine the most efficient printing job sequence, thereby 
+streamlining operations and minimizing downtime required 
+for color or product changes. This leads to a more efficient 
+use of resources, reducing penalties and overall production 
+costs, ultimately making the printing process more productive 
+and cost-effective. 
+The remainder of this paper is organized as follows: 
+Section 2 provides methodology of our proposed approach, 
+including dataset, algorithm modelling, and running. Section 
+3 discusses the experimental result and evaluation of the 
+algorithm performance. Finnaly, section 4 concludes the 
+paper and outlines future research directions.  
+II. METHODOLOGY 
+Optimization model in this study developed with Puma 
+Optimizer (PO). This section will preview about problem 
+statement, dataset, and optimization model. 
+A. Problem Statement 
+In printing operations, the sequences of the color printing 
+jobs plays a significant role due to the need for ink changes 
+and washing process between different jobs. Each color 
+change requires a cleaning of the ink group to remove 
+residual ink, which is the most time-consuming part of the 
+printing process as noted by [6] in [1]. When two 
+consecutive printing jobs require substantially different 
+color combinations, significant downtime occurs [6]. 
+Therefore, optimizing printing job sequence is essential to 
+reduce downtime and potentially increase profit. This study 
+aims to optimize the printing jobs to minimize the frequence 
+of color changes to enhance profititability and prevent 
+unnecessary downtime. The constraints in this study include 
+the use of three printing machines, each with the same 
+function but different capacities, different characteristics of 
+15 printing jobs, a penalty of IDR800,000 is incurred for 
+every color change to a darker shade. The primary objective 
+is to maximize the profit from these printing jobs while 
+minimizing disruptions and downtime caused by color 
+changes.  
+B. Dataset 
+This study used two different dataset. The first one is the 
+list of printing job which consist of the color code, total 
+pieces, and selling price (see Table I). The second one is the 
+flexography machine’s capacities (see Fig. 2). The first 
+dataset contains of printing jobs order where the machine has 
+to work on all of them. Each job has their own criteria such 
+as total pieces and its selling price per piece also the color 
+code requirement. 
+TABLE I. PREVIEW OF PRINTING JOBS DATASET 
+Total pieces Selling Price for 
+each Piece 
+Color code 
+16,539 IDR 1,500 3 
+5020 IDR 1,500 2 
+5110 IDR 1,500 1 
+… … … 
+ 
+ 
+Fig. 2. Machines capacities 
+2024 IEEE International Conference on Communication, Networks and Satellite (COMNETSAT)
+16
+Authorized licensed use limited to: Universitas Brawijaya. Downloaded on March 17,2026 at 05:08:05 UTC from IEEE Xplore.  Restrictions apply. 
+
+===== PAGE 3 =====
+The three machines has their own capacities as described 
+in Fig 2. The capacity is decreased along with the amount of 
+pieces of the jobs that is processed. So the efficient printing 
+jobs order would be spread among the three machines. The 
+color code changes from light to dark (lower to higher color 
+code) will get penalized due to the downtime and preparation 
+that needed in the machine. The sequence with the least 
+amount of color changing profit (selling price) is the 
+optimized of the sequence. This selling price information 
+will be the PO fitness function aspect that will determine 
+which order is the most suitable and efficient. 
+C. Puma Optimizer (PO) 
+The Puma Optimizer (PO) is a novel metaheuristic 
+optimization algorithm inspired by the hunting and survival 
+strategies of pumas in nature. It is designed to balance two 
+key phases in optimization (see Fig. 3) : exploration, where 
+solutions search new areas, and exploitation, where they 
+focus on refining promising regions. PO mimics the behavior 
+of pumas by exploring unfamiliar territories and revisiting 
+successful hunting grounds. During exploration, solutions 
+move randomly or toward other solutions to maintain 
+diversity and avoid local optima, while in exploitation, 
+solutions refine by making short or long jumps to approach 
+the optimal outcome. PO dynamically switches between 
+these phases using an intelligent assessment function, 
+ensuring a balance that prevents stagnation in local solutions 
+while improving the best-found areas [10]. Its effectiveness 
+has been demonstrated across various benchmark and 
+optimization problems, excelling in convergence speed and 
+solution quality [11].  
+ 
+1) Unexperienced Phase 
+The first three iterations, both the exploration and 
+exploitation operation are performed simultaneously until 
+the initialization is done in the phase change phase [10]. 
+ 
+ 
+Fig. 3. Puma optimizer flow 
+This aims to discover regions without prior knowledge 
+by sampling solutions randomly or using heuristics [12]. 
+After that, only one phase either exploration or exploitation 
+is selected based on previous  three iterations results to 
+determines exploration or exploitation. The best solutions 
+from both phases replace the current set to maintain 
+population size [12]. 
+2) Experienced Phase 
+After passing three generations, pumas has an acceptable 
+experience to decide to change phase, and in the continuation 
+of the iterations, they choose only one phase for the 
+optimization operation [10]. This phase intensifies the search 
+by focusing on promising areas identified during exploration 
+and aims to refine solutions and converge towards optimal 
+or near-optimal solutions [12].  
+3) Exploration Phase 
+The exploration phase of the Puma Optimizer (PO) is 
+inspired by the behavior of pumas searching for food over 
+long distances within their territory. In this phase, pumas can 
+either revisit areas where they previously found prey or 
+explore new, unvisited areas. This behavior is mirrored in 
+the algorithm where solutions (pumas) either move 
+randomly across the search space or near other solutions to 
+potentially use their findings. The population is initially 
+sorted, and each solution undergoes improvement based on 
+random movements within the search space. Various random 
+values, such as Ub and Lb (the problem’s upper and lower 
+bounds) and rand1 and rand2 (random numbers), are used to 
+determine these movements. The goal of the exploration 
+phase is to encourage diversity in the search process, 
+allowing the pumas (solutions) to explore a wide range of 
+possibilities and avoid getting trapped in local optima [10]. 
+4) Exploitaiton Phase 
+The exploitation phase of the Puma Optimizer (PO) 
+mimics two distinct behaviors of pumas during hunting: 
+ambush and sprinting (see Fig. 4). These behaviors are 
+translated into two mechanisms for improving solutions. In 
+nature, pumas either ambush their prey from hidden 
+positions or chase after them. The algorithm simulates this 
+by making short jumps toward other pumas' successful hunts 
+or long jumps toward the best hunt found by the top-
+performing puma. A randomly generated number decides 
+whether the puma will sprint or ambush. If the random value 
+is greater than 0.5, the puma performs a fast-running 
+strategy, moving quickly toward the prey (solution), 
+otherwise, it selects an ambush strategy. In this process, key 
+variables like the best solution (Pumamale) and randomly 
+selected solutions from the population influence the new 
+solutions generated. Several random values are used to guide 
+the process, ensuring variety and adaptability in optimizing 
+solutions. The use of both fast pursuit and ambush allows the 
+algorithm to refine the search for optimal solutions in a 
+balanced and efficient manner [10]. 
+ 
+2024 IEEE International Conference on Communication, Networks and Satellite (COMNETSAT)
+17
+Authorized licensed use limited to: Universitas Brawijaya. Downloaded on March 17,2026 at 05:08:05 UTC from IEEE Xplore.  Restrictions apply. 
+
+===== PAGE 4 =====
+ 
+Fig. 4. Exploitation phase 
+III. RESULT AND DISCUSSION 
+In this section, computational experiments results with 
+puma optimizer are observed and analyzed. The algorithm is 
+coded in Python 3.9.19 and run on JupyterLab server with 
+AMD EPYC 7742 64-Core Processor. This experiment was 
+conducted with various parameters settings, particularly 
+focusing on population size and iteration count as shown in 
+Table II. The reason this experiment conducted in various 
+population and iteration size is to show the stability of the 
+algorithm in different sizes also their impact to given 
+solution. Three experiment will validate properly about the 
+algorithm and get provide more comprehensive information 
+especially if it is conducted in such a various parameter of 
+sizes. 
+ 
+The first experience with a population size of 10 and 50 
+iterations (Table II), the optimal sequence of printing jobs is 
+shown at Table III. This resulted in a total revenue of 
+IDR265,434,000 or equivalent to $17,426 USD. The 
+convergence of costs throughout the iterations is illustrated 
+in Figure 5, where the global optimum was reached at the 
+fiftieth iteration. In contrast, the second experiment, which 
+used a larger population size of 50 with the same number of 
+iterations (50) as shown in Table II, produced a different 
+optimal job sequence as presented in Table IV. 
+TABLE II. CONDUCTED EXPERIMENTS 
+Experiment Population Iteration 
+1 10 50 
+2 50 50 
+3 100 100 
+TABLE III. FIRST EXPERIMENT RESULT 
+Machine Remaining 
+Capacity 
+Printing job orders 
+Machine A 251 15, 2, 3, 9 
+Machine B 381 12, 1, 7, 10, 4, 11, 13 
+Machine C 412 8, 6, 5, 14 
+ 
+Fig. 5. First experiment convergence visualization 
+Interestingly, the total revenue remained consistent at 
+Rp265,434,000, or approximately $17,426 USD, despite the 
+variation in job sequencing. However, the convergence 
+pattern for this experiment, illustrated in Figure 6, shows that 
+the global optimum was reached earlier, at the thirty-sixth 
+iteration. This suggests that while increasing the population 
+size did not affect the final revenue, it influenced the 
+convergence speed, achieving optimality more quickly. 
+ 
+In the third experiment, the population size was further 
+increased to 100, and the number of iterations was extended 
+to 100, as shown in Table II. This experiment produced a 
+unique optimal job sequence, presented in Table V. Despite 
+these differences in job sequencing, the total revenue 
+remained consistent at IDR265,434,000, or approximately 
+USD17,426, matching the results of the previous 
+experiments. The convergence behavior, illustrated in Figure 
+7, shows that the global optimum was achieved much earlier, 
+at the fifth iteration. This result suggests that while 
+increasing both the population size and iterations had little 
+effect on the final revenue, it significantly accelerated the 
+convergence, allowing the algorithm to reach optimality 
+sooner in the process. 
+TABLE IV. SECOND EXPERIMENT RESULT 
+Machine Remaining 
+Capacity 
+Printing job 
+orders 
+Machine A 251 15, 3, 2, 9 
+Machine B 635 7, 8, 11, 14, 13, 4, 
+10 
+Machine C 158 6, 12, 1, 5 
+ 
+ 
+ Fig. 6. Second experiment convergence visualization 
+TABLE V. THIRD EXPERIMENT RESULT 
+Machine Remaining 
+Capacity 
+Printing job 
+orders 
+Machine A 181 15, 9, 13, 2 
+Machine B 747 6, 7, 3, 11, 5, 10, 4 
+Machine C 116 8, 1, 12, 14 
+ 
+2024 IEEE International Conference on Communication, Networks and Satellite (COMNETSAT)
+18
+Authorized licensed use limited to: Universitas Brawijaya. Downloaded on March 17,2026 at 05:08:05 UTC from IEEE Xplore.  Restrictions apply. 
+
+===== PAGE 5 =====
+ 
+Fig. 7. Third experiment convergence visualization 
+After conducting the three experiments with varying 
+population sizes and iteration counts, it became evident that 
+population size significantly influenced the convergence 
+speed, while the final revenue remained unchanged. The 
+result shows that job sequences that group similar colors 
+together show fewer color changes, leading to higher 
+machine utilization and less idle time. This is because if the 
+same color codes of the jobs operated in the same machine 
+then it does not need to change inks and do any additional 
+steps that required if it operates on different color. The 
+results also highlight larger population sizes easily reach 
+convergence. The convergence patterns across the 
+experiments show that optimal solutions were achieved at 
+different iterations depending on the population size, 
+underscoring the role of the Puma Optimizer in maintaining 
+solution stability while balancing exploration and 
+exploitation. This can also be attributed to the adaptability of 
+the Puma Optimizer, which effectively determines the most 
+promising phase and prioritizes it while still allowing other 
+phases to maintain diversity within the population [10]. Such 
+adaptability enhances the robustness of the algorithm, 
+ensuring that it can effectively explore a wide solution space 
+while converging on optimal solutions [12].  
+The contribution of this research can be assessed through 
+measurable outcomes obtained from the experiments. 
+Firstly, the total revenue generated remained consistent 
+across all population and iteration configurations, 
+demonstrating the robustness of the Puma Optimizer in 
+maintaining optimal solutions. Secondly, convergence speed 
+varied based on population size, with higher populations 
+converging faster but still reaching the same optimal revenue 
+as smaller populations. This finding underscores the 
+adaptability of the algorithm in maintaining solution stability 
+regardless of computational load. Furthermore, the ability of 
+the Puma Optimizer to minimize downtime through 
+optimized job sequencing was quantitatively validated by the 
+uniform results across different test cases, highlighting its 
+practical value for industries that aim to reduce operational 
+inefficiencies. 
+The strength of the Puma Optimizer in this case lies in its 
+ability to find a printing job sequence that effectively 
+minimizes color changes, thus reducing downtime [11]. The 
+algorithm's exploration and exploitation phases contribute to 
+this capability, systematically searching for potential 
+solutions before focusing on the most optimal ones [10].  
+ 
+TABLE VI. COMPUTATION COST 
+Experiment Total Computation Time 
+1 28,3 seconds 
+2 48,7 seconds 
+3 127,7 seconds 
+ 
+As a result, the generated job sequences offer practical 
+solutions for the printing industry, reducing machine 
+downtime and increasing profitability. However, despite the 
+satisfactory results, certain limitations must be noted. One 
+key limitation is the increased computational demand when 
+using larger populations (see Table VI), which may reduce 
+efficiency in industrial environments that require faster 
+solutions. Therefore, further development of the algorithm, 
+such as integrating the Puma Optimizer with other 
+optimization techniques, could enhance efficiency without 
+compromising solution quality. From a practical perspective, 
+the job sequences produced by this algorithm can be easily 
+implemented in real production processes. This not only 
+improves process efficiency but also has the potential to be 
+applied to other industries facing similar challenges, such as 
+batch processing in different manufacturing sectors. The 
+broader application of the Puma Optimizer could serve as a 
+valuable solution to complex job sequence challenges. 
+IV. CONSLUSION 
+This study applied the Puma Optimizer to solve the job 
+sequence problem in a flexographic printing environment, 
+focusing on minimizing downtime due to color changes and 
+maximizing profit. Three experiments were conducted with 
+varying population sizes and iteration counts, all resulting in 
+the same revenue of IDR265,434,000, or approximately 
+USD17,426, despite reaching the optimal solution at 
+different iterations. This demonstrates the trade-off between 
+computational effort and convergence speed, as larger 
+populations easily reach convergence. The Puma Optimizer 
+showed adaptability in balancing exploration and 
+exploitation, ensuring solution stability and robustness. 
+These findings suggest that the Puma Optimizer is well-
+suited for complex job sequence problems, offering a 
+valuable approach to improving operational efficiency in the 
+printing industry. Future work could explore more complex 
+job sequence optimization problem with PO since in this 
+study only applied two constraints which are the limited 
+machines capacities and the color changes requirement. 
+ACKNOWLEDGMENT  
+This research was made possible through the support and 
+guidance provided by the Faculty of Computer Science, 
+Universitas Brawijaya, Malang, Indonesia. Special thanks 
+are extended to the faculty members and staff for their 
+invaluable assistance throughout the study. Their resources 
+and expertise played a crucial role in the successful 
+completion of this research. 
+REFERENCES  
+[1] H. Li, Y. Zheng, B. Sun, and B. Du, “A job sequence optimization 
+approach for parallel machine scheduling problem in printing 
+manufacturing systems,” IEEE Access, pp. 63462–63476, Jan. 2024, 
+doi: https://doi.org/10.1109/access.2024.3396455. 
+[2] L. Berculescu, E. Balan, C. Mohora, and M. Tudor, “Efficiency 
+analysis of implementing hybrid printing technologies,” MATEC Web 
+2024 IEEE International Conference on Communication, Networks and Satellite (COMNETSAT)
+19
+Authorized licensed use limited to: Universitas Brawijaya. Downloaded on March 17,2026 at 05:08:05 UTC from IEEE Xplore.  Restrictions apply. 
+
+===== PAGE 6 =====
+of Conferences, vol. 290, p. 02001, Jan. 2019, doi: 
+https://doi.org/10.1051/matecconf/201929002001. 
+[3] X. Zhang, M. Xia, J. Yang, W. Li, and X. Gao, “The Competitive 
+Advantages and Development Strategies of Flexographic Printing in 
+the Label Printing Market,” International Journal of Education and 
+Humanities, vol. 15, no. 3, pp. 286–289, Aug. 2024, doi: 
+https://doi.org/10.54097/tvp86t73. 
+[4] A. V. Joshi, “Optimization of flexo process parameters to reduce the 
+overall manufacturing cost,” An International Journal of Optimization 
+and Control: Theories & Applications (IJOCTA) , vol. 12, no. 1, pp. 
+66–78, Jan. 2022, doi: https://doi.org/10.11121/ijocta.2022.1137. 
+[5] Z. Abusaq et al. , “Improving Energy Performance in Flexographic 
+Printing Process through Lean and AI Techniques: A Case Study,” 
+Energies, vol. 16, no. 4, p. 1972, Feb. 2023, doi: 
+https://doi.org/10.3390/en16041972. 
+[6] M. Iori, A. Locatelli, and M. Locatelli, “Scheduling of Parallel Print 
+Machines with Sequence-Dependent Setup Costs: A Real-World Case 
+Study,” IFIP advances in information and communication technology, 
+pp. 637–645, Jan. 2021, doi: https://doi.org/10.1007/978-3-030-
+85902-2_68. 
+[7] L. Fanjul-Peyro, “Models and an exact method for the Unrelated 
+Parallel Machine scheduling problem with setups and resources,” 
+Expert Systems with Applications: X, vol. 5, p. 100022, Apr. 2020, doi: 
+https://doi.org/10.1016/j.eswax.2020.100022. 
+[8] Jihene Kaabi and Youssef Harrath, “Scheduling on uniform parallel 
+machines with periodic unavailability constraints,” International 
+Journal of Production Research , vol. 57, no. 1, pp. 216–227, May 
+2018, doi: https://doi.org/10.1080/00207543.2018.1471242. 
+[9] W.-C. Yeh, M.-C. Chuang, and W.-C. Lee, “Uniform parallel machine 
+scheduling with resource consumption constraint,” Applied 
+Mathematical Modelling, vol. 39, no. 8, pp. 2131–2138, Apr. 2015, 
+doi: https://doi.org/10.1016/j.apm.2014.10.012. 
+[10] Benyamin Abdollahzadeh et al. , “Puma optimizer (PO): a novel 
+metaheuristic optimization algorithm and its application in machine 
+learning,” Cluster computing, vol. 27, pp. 5235–5283, Jan. 2024, doi: 
+https://doi.org/10.1007/s10586-023-04221-5. 
+[11] L. Jiang, Z. Zhang, L. Lu, X. Shang, and W. Wang, “Nonparametric 
+Modelling of Ship Dynamics Using Puma Optimizer Algorithm-
+Optimized Twin Support Vector Regression,” Journal of Marine 
+Science and Engineering, vol. 12, no. 5, pp. 754–754, Apr. 2024, doi: 
+https://doi.org/10.3390/jmse12050754. 
+[12] Priyanka Maurya, P. Tiwari, and A. Pratap, “Puma optimizer 
+technique for optimal planning of different types of distributed 
+generation units in radial distribution network considering different 
+load models,” Electrical Engineering , Aug. 2024, doi: 
+https://doi.org/10.1007/s00202-024-02631-1. 
+ 
+2024 IEEE International Conference on Communication, Networks and Satellite (COMNETSAT)
+20
+Authorized licensed use limited to: Universitas Brawijaya. Downloaded on March 17,2026 at 05:08:05 UTC from IEEE Xplore.  Restrictions apply. 
